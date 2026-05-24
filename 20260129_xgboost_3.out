@@ -1,0 +1,100 @@
+nohup: 忽略输入
+================================================================================
+通用深度学习预测系统 - 回归/分类多场景版本
+================================================================================
+启动时间: 2026-01-29 21:32:41
+数据目录: /public/home/hpc/zhulei/superman/quant/data/input
+运行模式: schedule
+任务类型: regression (回归)
+回归目标: open_to_close
+推荐股票数量: 5
+最小预测收益率: 0.0%
+多进程模式: 启用
+CPU核心数: 36
+多进程工作进程数: 自动（CPU核心数-3）
+特征选择策略: mutual_info
+预测时间: 交易日 21:28
+模型重新训练间隔: 30天
+特征数据有效天数: 5天
+================================================================================
+[2026-01-29 21:32:41] [INFO] [utils] 可用的场景: ['scenario_002', 'scenario_001']
+[2026-01-29 21:32:41] [INFO] [utils] 可用的模型: ['catboost', 'xgboost']
+可用场景 (2个): scenario_002, scenario_001
+可用模型 (2个): catboost, xgboost
+[2026-01-29 21:32:41] [WARNING] [main] 警告: 配置中启用的场景 scenario_003 不可用
+[2026-01-29 21:32:41] [WARNING] [main] 警告: 配置中启用的模型 logistic_regression 不可用
+[2026-01-29 21:32:41] [WARNING] [main] 警告: 配置中启用的模型 random_forest 不可用
+[2026-01-29 21:32:41] [WARNING] [main] 警告: 配置中启用的模型 svm 不可用
+[2026-01-29 21:32:41] [WARNING] [main] 警告: 配置中启用的模型 gbdt_dnn 不可用
+[2026-01-29 21:32:41] [WARNING] [main] 警告: 配置中启用的模型 stacking 不可用
+启用场景 (2个): scenario_001, scenario_002
+启用模型 (2个): xgboost, catboost
+================================================================================
+[2026-01-29 21:32:41] [INFO] [main] 手动回归预测模式启动...
+[2026-01-29 21:32:41] [INFO] [main] 开始回归预测所有场景...
+[2026-01-29 21:32:41] [INFO] [utils] 【交易日校验】开始校验当前是否为交易日...
+[2026-01-29 21:32:41] [INFO] [utils] 【交易日校验】使用基准股票文件：301580.csv
+[2026-01-29 21:32:41] [INFO] [utils] 【交易日校验】从数据文件获取的最新交易日：2026-01-29
+[2026-01-29 21:32:41] [INFO] [utils] 【交易日校验】当前系统日期：2026-01-29
+[2026-01-29 21:32:41] [INFO] [utils] 【交易日校验】当前日期(2026-01-29) = 最后交易日(2026-01-29)，判定为交易日
+[2026-01-29 21:32:41] [INFO] [scenario_manager] 初始化场景管理器
+[2026-01-29 21:32:41] [INFO] [model_manager] 初始化模型管理器
+[2026-01-29 21:32:41] [DEBUG] [scenario_manager] 尝试加载场景: ['scenario_001', 'scenario_002', 'scenario_003']
+[2026-01-29 21:32:41] [DEBUG] [scenario_manager] 开始加载场景: scenario_001
+[2026-01-29 21:32:41] [INFO] [scenario_001] 并行样本查找模块加载成功
+[2026-01-29 21:32:41] [INFO] [scenario_manager] 注册场景: scenario_001
+[2026-01-29 21:32:41] [INFO] [utils] 成功导入scenario模块: scenario_001
+[2026-01-29 21:32:41] [DEBUG] [scenario_manager] 场景模块 scenario_001 加载成功，尝试创建实例
+[2026-01-29 21:32:41] [INFO] [scenario_manager] 初始化场景: 量价齐升突破（回归） (scenario_001)
+[2026-01-29 21:32:41] [INFO] [scenario_parallel] 通用场景样本查找器初始化: 使用24个进程
+[2026-01-29 21:32:41] [INFO] [scenario_001] 场景[量价齐升突破（回归）]并行查找器初始化成功
+[2026-01-29 21:32:41] [INFO] [scenario_001] 初始化回归场景: 量价齐升突破（回归）
+[2026-01-29 21:32:41] [INFO] [scenario_001] 回归目标: open_to_close
+[2026-01-29 21:32:41] [INFO] [scenario_001] 选股条件: 涨幅3.0-8.0%，量比>1.5，换手率2.0-15.0%
+[2026-01-29 21:32:41] [INFO] [scenario_manager] 成功加载场景: 量价齐升突破（回归） (scenario_001)
+[2026-01-29 21:32:41] [DEBUG] [scenario_manager] 开始加载场景: scenario_002
+[2026-01-29 21:32:41] [INFO] [scenario_002] 并行样本查找模块加载成功
+[2026-01-29 21:32:41] [INFO] [scenario_manager] 注册场景: scenario_002
+[2026-01-29 21:32:41] [INFO] [utils] 成功导入scenario模块: scenario_002
+[2026-01-29 21:32:41] [DEBUG] [scenario_manager] 场景模块 scenario_002 加载成功，尝试创建实例
+[2026-01-29 21:32:41] [INFO] [scenario_manager] 初始化场景: 首板晋级（回归） (scenario_002)
+[2026-01-29 21:32:41] [INFO] [scenario_parallel] 通用场景样本查找器初始化: 使用24个进程
+[2026-01-29 21:32:41] [INFO] [scenario_002] 场景[首板晋级（回归）]并行查找器初始化成功
+[2026-01-29 21:32:41] [INFO] [scenario_002] 初始化回归场景: 首板晋级（回归）
+[2026-01-29 21:32:41] [INFO] [scenario_002] 回归目标: open_to_close
+[2026-01-29 21:32:41] [INFO] [scenario_002] 选股条件: 涨停≥9.7%，开盘涨幅<9.5%，量比>1.5倍
+[2026-01-29 21:32:41] [INFO] [scenario_002] 换手率2.0-15.0%，上市>60天，收盘价>MA20
+[2026-01-29 21:32:41] [INFO] [scenario_manager] 成功加载场景: 首板晋级（回归） (scenario_002)
+[2026-01-29 21:32:41] [DEBUG] [scenario_manager] 开始加载场景: scenario_003
+[2026-01-29 21:32:41] [ERROR] [utils] 模块文件不存在: /public/home/hpc/zhulei/superman/quant/code/009_xgboost_predict_stock_1/scenarios/scenario_003.py
+[2026-01-29 21:32:41] [ERROR] [scenario_manager] 无法加载场景模块: scenario_003，返回None
+[2026-01-29 21:32:41] [INFO] [scenario_manager] 场景加载完成，成功加载 2 个场景
+[2026-01-29 21:32:42] [INFO] [utils] 成功导入model模块: xgboost_model
+[2026-01-29 21:32:42] [INFO] [model_manager] 成功加载模型: xgboost
+[2026-01-29 21:32:42] [INFO] [utils] 成功导入model模块: catboost_model
+[2026-01-29 21:32:42] [INFO] [model_manager] 成功加载模型: catboost
+[2026-01-29 21:32:42] [ERROR] [utils] 模块文件不存在: /public/home/hpc/zhulei/superman/quant/code/009_xgboost_predict_stock_1/models/logistic_regression_model.py
+[2026-01-29 21:32:42] [ERROR] [model_manager] 无法加载模型模块: logistic_regression
+[2026-01-29 21:32:42] [ERROR] [utils] 模块文件不存在: /public/home/hpc/zhulei/superman/quant/code/009_xgboost_predict_stock_1/models/random_forest_model.py
+[2026-01-29 21:32:42] [ERROR] [model_manager] 无法加载模型模块: random_forest
+[2026-01-29 21:32:42] [ERROR] [utils] 模块文件不存在: /public/home/hpc/zhulei/superman/quant/code/009_xgboost_predict_stock_1/models/svm_model.py
+[2026-01-29 21:32:42] [ERROR] [model_manager] 无法加载模型模块: svm
+[2026-01-29 21:32:42] [ERROR] [utils] 模块文件不存在: /public/home/hpc/zhulei/superman/quant/code/009_xgboost_predict_stock_1/models/gbdt_dnn_model.py
+[2026-01-29 21:32:42] [ERROR] [model_manager] 无法加载模型模块: gbdt_dnn
+[2026-01-29 21:32:42] [ERROR] [utils] 模块文件不存在: /public/home/hpc/zhulei/superman/quant/code/009_xgboost_predict_stock_1/models/stacking_model.py
+[2026-01-29 21:32:42] [ERROR] [model_manager] 无法加载模型模块: stacking
+[2026-01-29 21:32:42] [INFO] [model_manager] 模型加载完成，成功加载 2 个模型
+[2026-01-29 21:32:42] [INFO] [utils] 最新特征文件: features_all_stocks_20260128_082503.pkl，年龄: 1天
+[2026-01-29 21:32:42] [INFO] [utils] 特征数据未过期 (1天 < 5天)
+[2026-01-29 21:32:51] [INFO] [utils] 已加载特征文件: features_all_stocks_20260128_082503.pkl
+[2026-01-29 21:32:51] [INFO] [scenario_manager] 为场景[量价齐升突破（回归）]准备预测数据...
+[2026-01-29 21:32:51] [INFO] [scenario_manager] 场景[量价齐升突破（回归）]准备预测数据，目标日期: 2026-01-29
+[2026-01-29 21:32:53] [INFO] [scenario_manager] 场景[量价齐升突破（回归）]找到 0 支符合条件股票
+[2026-01-29 21:32:53] [INFO] [scenario_manager] 场景[量价齐升突破（回归）]没有预测数据
+[2026-01-29 21:32:53] [INFO] [scenario_manager] 为场景[首板晋级（回归）]准备预测数据...
+[2026-01-29 21:32:53] [INFO] [scenario_manager] 场景[首板晋级（回归）]准备预测数据，目标日期: 2026-01-29
+[2026-01-29 21:32:53] [INFO] [scenario_manager] 场景[首板晋级（回归）]找到 0 支符合条件股票
+[2026-01-29 21:32:53] [INFO] [scenario_manager] 场景[首板晋级（回归）]没有预测数据
+[2026-01-29 21:32:53] [INFO] [scenario_manager] 所有场景预测数据准备完成，共 0 个场景有数据
+[2026-01-29 21:32:53] [INFO] [main] 没有场景有预测数据
+[2026-01-29 21:32:53] [INFO] [main] 手动回归预测完成

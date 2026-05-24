@@ -1,0 +1,223 @@
+根据你提供的`feature_engineer.py`代码，我将为你详细梳理特征工程中的所有特征类别和具体特征名称。以下是完整的特征列表（按类别分组）：
+
+## 特征工程特征类别与具体特征列表
+
+### 一、基础量价特征（16个）
+1. **均线类特征**（6个）：
+   - MA5（5日均线）
+   - MA10（10日均线）
+   - MA20（20日均线）
+   - MA30（30日均线）
+   - MA60（60日均线）
+   - MA120（120日均线）
+
+2. **成交量特征**（4个）：
+   - VOLUME_MA5（成交量5日均值）
+   - VOLUME_MA20（成交量20日均值）
+   - VOLUME_RATIO_5（量比-5日）
+   - VOLUME_RATIO_20（量比-20日）
+
+3. **收益率特征**（5个）：
+   - RETURN_1（1日收益率）
+   - RETURN_3（3日收益率）
+   - RETURN_5（5日收益率）
+   - RETURN_10（10日收益率）
+   - RETURN_20（20日收益率）
+
+4. **收盘位置特征**（1个）：
+   - CLOSE_POSITION（收盘价在当日K线中的位置）
+
+### 二、技术指标特征（15个）
+1. **动量指标**（4个）：
+   - RSI_14（14日相对强弱指数）
+   - MACD_DIF（MACD快线）
+   - MACD_DEA（MACD慢线）
+   - MACD_HIST（MACD柱状线）
+
+2. **波动率指标**（2个）：
+   - ATR_14（14日平均真实波幅）
+   - BOLL_POSITION（布林带位置）
+
+3. **其他技术指标**（9个）：
+   - AMPLITUDE（振幅）
+   - WILLIAMS_R（威廉指标）
+   - BIAS_5（5日乖离率）
+   - BIAS_20（20日乖离率）
+   - ROC_5（5日变动率）
+   - ROC_10（10日变动率）
+   - TURN_RATIO（换手率比值）
+   - OBV（能量潮）
+   - ADL（累积/派发线）
+
+### 三、价格位置与突破特征（19个）
+1. **价格相对均线位置**（6个）：
+   - PRICE_MA5_RATIO（价格相对于5日均线位置）
+   - PRICE_MA10_RATIO（价格相对于10日均线位置）
+   - PRICE_MA20_RATIO（价格相对于20日均线位置）
+   - PRICE_MA30_RATIO（价格相对于30日均线位置）
+   - PRICE_MA60_RATIO（价格相对于60日均线位置）
+   - PRICE_MA120_RATIO（价格相对于120日均线位置）
+
+2. **价格突破特征**（9个）：
+   - IS_BREAK_HIGH_20（是否突破20日高点）
+   - IS_BREAK_HIGH_60（是否突破60日高点）
+   - IS_BREAK_LOW_20（是否跌破20日低点）
+   - IS_BREAK_LOW_60（是否跌破60日低点）
+   - NEAR_HIGH_20（距离20日高点百分比）
+   - HIGH_20（20日高点）
+   - HIGH_60（60日高点）
+   - LOW_20（20日低点）
+   - LOW_60（60日低点）
+
+3. **长期价格位置**（4个）：
+   - HIGH_250（250日高点）
+   - LOW_250（250日低点）
+   - WEEK52_POSITION（52周位置）
+   - PRICE_MA_DISTANCE（价格与均线距离）
+
+### 四、波动率特征（9个）
+1. **历史波动率**（3个）：
+   - VOLATILITY_5（5日波动率）
+   - VOLATILITY_10（10日波动率）
+   - VOLATILITY_20（20日波动率）
+
+2. **波动率比值**（2个）：
+   - VOLATILITY_RATIO（波动率比值）
+   - HIGH_LOW_RATIO（高低价比值）
+
+3. **其他波动特征**（4个）：
+   - MOMENTUM_5（5日动量）
+   - MOMENTUM_10（10日动量）
+   - MOMENTUM_20（20日动量）
+   - PRICE_CHANGE_RATE_5（5日价格变化率）
+   - PRICE_CHANGE_RATE_10（10日价格变化率）
+
+### 五、成交量与资金特征（8个）
+1. **成交量变化**（1个）：
+   - VOLUME_CHANGE_RATE（成交量变化率）
+
+2. **资金流指标**（3个）：
+   - MF_MULTIPLIER（资金流乘数）
+   - MF_VOLUME（资金流成交量）
+   - VWAP（成交量加权平均价）
+
+### 六、价格形态特征（3个）
+1. **缺口特征**（2个）：
+   - GAP_UP（向上跳空）
+   - GAP_DOWN（向下跳空）
+
+2. **涨停特征**（1个）：
+   - recent_20d_limit_up（近20日涨停次数）
+
+### 七、股票类型特征（3个）
+1. **市场板块**（3个）：
+   - is_gem（是否创业板）
+   - is_star（是否科创板）
+   - is_main（是否主板）
+
+### 八、财务指标特征（约60-80个，取决于配置）
+
+**注意**：财务指标特征是基于`config.FINANCIAL_COLS`配置动态生成的，默认包含4个核心财务指标：`peTTM`、`pbMRQ`、`psTTM`、`pcfNcfTTM`。
+
+每个财务指标会生成以下特征（以`peTTM`为例）：
+
+1. **原始值**（1个）：
+   - peTTM_RAW（原始滚动市盈率）
+
+2. **变化率特征**（4个）：
+   - peTTM_CHANGE_5（5日变化率）
+   - peTTM_CHANGE_10（10日变化率）
+   - peTTM_CHANGE_20（20日变化率）
+   - peTTM_CHANGE_60（60日变化率）
+
+3. **移动平均特征**（4个，取决于`config.FINANCIAL_WINDOWS`）：
+   - peTTM_MA5（5日移动平均）
+   - peTTM_MA10（10日移动平均）
+   - peTTM_MA20（20日移动平均）
+   - peTTM_MA60（60日移动平均）
+
+4. **比率特征**（1个）：
+   - peTTM_PRICE_RATIO（财务指标与价格比率）
+
+5. **分位数特征**（1个）：
+   - peTTM_PERCENTILE_60（60日分位数）
+
+6. **波动率特征**（2个）：
+   - peTTM_VOLATILITY_20（20日波动率）
+   - peTTM_VOLATILITY_60（60日波动率）
+
+7. **异常检测特征**（1个）：
+   - peTTM_ZSCORE（Z-分数）
+
+8. **复合财务指标**（2个）：
+   - PE_PB_RATIO（市盈率/市净率比值）
+   - PS_PCF_RATIO（市销率/市现率比值）
+
+**计算**：如果配置4个财务指标，每个指标生成约15个特征，加上2个复合指标，共约4×15+2=62个财务特征。
+
+### 九、市场特征（约24-30个）
+
+1. **市场广度指标**（6个）：
+   - market_advance_decline_ratio（上涨下跌家数比）
+   - market_up_ratio（上涨家数比例）
+   - market_down_ratio（下跌家数比例）
+   - market_limit_up_count（涨停家数）
+   - market_limit_down_count（跌停家数）
+   - market_turnover_ratio（市场平均换手率）
+
+2. **市场强度指标**（4个）：
+   - market_avg_return（市场平均涨跌幅）
+   - market_avg_return_positive（市场平均上涨股票的涨跌幅）
+   - market_avg_return_negative（市场平均下跌股票的涨跌幅）
+   - market_return_std（市场涨跌幅标准差）
+
+3. **指数特征**（约8个，每个指数2个）：
+   对于6个核心指数，每个指数计算：
+   - {指数代码}_pctChg（指数涨跌幅）
+   - {指数代码}_relative_strength（指数相对强度）
+   例如：sh.000001_pctChg（上证指数涨跌幅）
+
+4. **新增市场特征**（12个）：
+   - market_avg_return_5（市场5日平均涨跌幅）
+   - market_avg_return_10（市场10日平均涨跌幅）
+   - market_avg_return_20（市场20日平均涨跌幅）
+   - market_volatility_20（市场20日波动率）
+   - market_volume_ratio（市场成交量比率）
+   - market_golden_cross（市场金叉）
+   - market_above_ma20_ratio（市场股价在20日均线以上的比例）
+   - market_trend_strength（市场趋势强度）
+   - market_break_high_20_ratio（市场突破20日高点的比例）
+   - market_break_low_20_ratio（市场突破20日低点的比例）
+   - market_advance_decline_ratio_ma5（上涨下跌家数比的5日移动平均）
+   - market_up_ratio_ma5（上涨家数比例的5日移动平均）
+
+### 十、指数特征（约18个，每个指数3个）
+
+每个指数计算以下增强特征：
+- {指数代码}_RETURN_5（指数5日收益率）
+- {指数代码}_RETURN_10（指数10日收益率）
+- {指数代码}_RETURN_20（指数20日收益率）
+- {指数代码}_VOLATILITY_20（指数20日波动率）
+- {指数代码}_VOLUME_RATIO（指数成交量比值）
+- {指数代码}_GOLDEN_CROSS（指数金叉）
+- {指数代码}_ABOVE_MA20（指数在20日均线以上）
+- {指数代码}_TREND_STRENGTH（指数趋势强度）
+- {指数代码}_BREAK_HIGH_20（指数突破20日高点）
+- {指数代码}_BREAK_LOW_20（指数跌破20日低点）
+
+## 特征总数统计
+
+| 类别 | 数量范围 | 备注 |
+|------|----------|------|
+| 基础量价特征 | 16个 | 固定 |
+| 技术指标特征 | 15个 | 固定 |
+| 价格位置与突破特征 | 19个 | 固定 |
+| 波动率特征 | 9个 | 固定 |
+| 成交量与资金特征 | 8个 | 固定 |
+| 价格形态特征 | 3个 | 固定 |
+| 股票类型特征 | 3个 | 固定 |
+| 财务指标特征 | 60-80个 | 动态生成 |
+| 市场特征 | 24-30个 | 固定+动态 |
+| 指数特征 | 约18个 | 动态生成 |
+
+**总计**：约176-201个特征（取决于财务指标配置）
